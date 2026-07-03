@@ -71,8 +71,8 @@ export default function ChatSection() {
   const showSuggestions = messages.length <= 1;
 
   return (
-    <section className="animate-fade-in">
-      <div className="flex items-center gap-2 mb-4">
+    <section className="h-full flex flex-col bg-card">
+      <div className="flex items-center gap-2 px-4 py-3 border-b border-border">
         <div className="w-1 h-6 rounded-full bg-primary" />
         <h2 className="text-lg font-bold text-foreground">数字分身聊天</h2>
         <span className="inline-flex items-center gap-1 text-xs text-primary bg-accent px-2 py-0.5 rounded-full">
@@ -81,9 +81,8 @@ export default function ChatSection() {
         </span>
       </div>
 
-      <div className="rounded-lg border border-border bg-card shadow-card overflow-hidden">
-        {/* 消息区域 */}
-        <ScrollArea className="h-[360px] md:h-[420px]" ref={scrollRef}>
+      <div className="flex-1 overflow-hidden flex flex-col">
+        <ScrollArea className="flex-1" ref={scrollRef}>
           <div className="p-4 space-y-4">
             {messages.map((msg, idx) => (
               <div
@@ -132,9 +131,8 @@ export default function ChatSection() {
           </div>
         </ScrollArea>
 
-        {/* 推荐问题 */}
         {showSuggestions && (
-          <div className="px-4 pb-3">
+          <div className="px-4 pb-3 border-t border-border/50">
             <p className="text-xs text-muted-foreground mb-2">试试问我：</p>
             <div className="flex flex-wrap gap-2">
               {SUGGESTED_QUESTIONS.map((q) => (
@@ -151,28 +149,27 @@ export default function ChatSection() {
             </div>
           </div>
         )}
+      </div>
 
-        {/* 输入区域 */}
-        <div className="border-t border-border p-3">
-          <div className="flex gap-2 items-end">
-            <Textarea
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={handleKeyDown}
-              placeholder="输入你的问题..."
-              rows={1}
-              className="min-h-[40px] max-h-[120px] resize-none px-3 py-2 text-sm"
-              disabled={loading}
-            />
-            <Button
-              onClick={() => handleSend()}
-              disabled={loading || !input.trim()}
-              size="icon"
-              className="shrink-0 h-10 w-10"
-            >
-              <Send className="w-4 h-4" />
-            </Button>
-          </div>
+      <div className="border-t border-border p-3">
+        <div className="flex gap-2 items-end">
+          <Textarea
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={handleKeyDown}
+            placeholder="输入你的问题..."
+            rows={1}
+            className="min-h-[40px] max-h-[120px] resize-none px-3 py-2 text-sm"
+            disabled={loading}
+          />
+          <Button
+            onClick={() => handleSend()}
+            disabled={loading || !input.trim()}
+            size="icon"
+            className="shrink-0 h-10 w-10"
+          >
+            <Send className="w-4 h-4" />
+          </Button>
         </div>
       </div>
     </section>

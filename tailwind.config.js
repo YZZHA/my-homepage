@@ -98,7 +98,8 @@ export default {
             },
             boxShadow: {
                 card: 'var(--shadow-card)',
-                hover: 'var(--shadow-hover)'
+                hover: 'var(--shadow-hover)',
+                avatar: 'var(--shadow-avatar)'
             },
             keyframes: {
                 'accordion-down': {
