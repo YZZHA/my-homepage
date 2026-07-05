@@ -7,16 +7,51 @@ import { sendChatMessage, type ChatMessage } from '@/lib/api';
 import { toast } from 'sonner';
 
 const SUGGESTED_QUESTIONS = [
-  '你有什么技能？',
-  '你在找什么类型的工作？',
-  '你对AI的理解是什么？',
+  '你是谁？',
+  '杨zz最近在做什么？',
+  '怎么联系杨zz？',
+  '他擅长什么？',
 ];
+
+const USER_INFO = {
+  name: '杨zz',
+  role: '应届毕业生',
+  doing: '正在学习 AI 应用开发，同时在找工作',
+  focus: 'AI 应用开发',
+  contact: '微信：wxid_vwhniy2zb4bd2',
+};
+
+function getLocalAnswer(question: string): string | null {
+  const q = question.toLowerCase().trim();
+  
+  if (q.includes('谁') || q.includes('你是谁') || q.includes('介绍') || q.includes('身份')) {
+    return `我是${USER_INFO.name}的数字分身，专门帮你了解关于他的信息。`;
+  }
+  
+  if (q.includes('做什么') || q.includes('最近') || q.includes('正在') || q.includes('忙')) {
+    return `${USER_INFO.name}最近${USER_INFO.doing}。`;
+  }
+  
+  if (q.includes('擅长') || q.includes('技能') || q.includes('关注') || q.includes('方向')) {
+    return `${USER_INFO.name}长期关注和擅长的领域是${USER_INFO.focus}。`;
+  }
+  
+  if (q.includes('联系') || q.includes('微信') || q.includes('怎么找') || q.includes('联系方式')) {
+    return `你可以通过${USER_INFO.contact}联系${USER_INFO.name}。`;
+  }
+  
+  if (q.includes('应届') || q.includes('毕业')) {
+    return `${USER_INFO.name}是${USER_INFO.role}。`;
+  }
+  
+  return null;
+}
 
 export default function ChatSection() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: 'assistant',
-      content: '你好！我是杨zz的数字分身，可以帮你了解关于他的信息。你可以问我任何问题，比如他的技能、求职方向或对AI的理解。',
+      content: `你好！我是${USER_INFO.name}的数字分身，可以帮你了解关于他的信息。你可以问我他最近在做什么、擅长什么，或者怎么联系他。`,
     },
   ]);
   const [input, setInput] = useState('');
@@ -47,14 +82,19 @@ export default function ChatSection() {
     setLoading(true);
 
     try {
+      const localAnswer = getLocalAnswer(content);
+      if (localAnswer) {
+        setMessages((prev) => [...prev, { role: 'assistant', content: localAnswer }]);
+        setLoading(false);
+        return;
+      }
+
       const reply = await sendChatMessage(content, messages);
       setMessages((prev) => [...prev, { role: 'assistant', content: reply }]);
     } catch (err) {
-      const msg = err instanceof Error ? err.message : '网络异常，请稍后重试';
-      toast.error(msg);
       setMessages((prev) => [
         ...prev,
-        { role: 'assistant', content: msg },
+        { role: 'assistant', content: `抱歉，我不太清楚这个问题。关于${USER_INFO.name}的更多信息，你可以通过${USER_INFO.contact}直接联系他确认。` },
       ]);
     } finally {
       setLoading(false);

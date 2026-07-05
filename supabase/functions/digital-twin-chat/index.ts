@@ -34,7 +34,7 @@ Deno.serve(async (req: Request) => {
       );
     }
 
-    const apiKey = Deno.env.get('INTEGRATIONS_API_KEY');
+    const apiKey = Deno.env.get('DEEPSEEK_API_KEY');
     if (!apiKey) {
       return new Response(
         JSON.stringify({ error: '服务配置异常，请稍后重试' }),
@@ -59,20 +59,20 @@ Deno.serve(async (req: Request) => {
 
     messages.push({ role: 'user', content: message });
 
-    // 调用 MiniMax-M3 大模型
+    // 调用 DeepSeek 大模型
     const response = await fetch(
-      'https://app-cqezj620w9hd-api-rLobPAn0n7m9-gateway.appmiaoda.com/v1/chat/completions',
+      'https://api.deepseek.com/v1/chat/completions',
       {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-Gateway-Authorization': `Bearer ${apiKey}`,
+          'Authorization': `Bearer ${apiKey}`,
         },
         body: JSON.stringify({
-          model: 'MiniMax-M3',
+          model: 'deepseek-chat',
           messages,
           temperature: 0.7,
-          max_completion_tokens: 500,
+          max_tokens: 500,
         }),
       },
     );

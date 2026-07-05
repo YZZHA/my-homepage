@@ -22,6 +22,11 @@ const INFO_ITEMS = [
     label: '关注方向',
     value: 'AI 应用开发',
   },
+  {
+    icon: MessageCircle,
+    label: '微信',
+    value: 'wxid_vwhniy2zb4bd2',
+  },
 ];
 
 const INTERESTS = [
