@@ -1,8 +1,12 @@
+import { useState } from 'react';
 import { GraduationCap, Briefcase, Heart, Gamepad2, Circle, MessageCircle, ArrowRight, Sparkles } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
 import ChatSection from '@/components/ChatSection';
+import WorkCard from '@/components/WorkCard';
+import WorkDetailDialog from '@/components/WorkDetailDialog';
+import { works, type Work } from '@/data/works';
 
 const AVATAR_URL = '/头像.jpg';
 
@@ -35,6 +39,14 @@ const INTERESTS = [
 ];
 
 export default function HomePage() {
+  const [selectedWork, setSelectedWork] = useState<Work | null>(null);
+  const [workDialogOpen, setWorkDialogOpen] = useState(false);
+
+  const handleViewWork = (work: Work) => {
+    setSelectedWork(work);
+    setWorkDialogOpen(true);
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <div className="fixed inset-0 overflow-hidden pointer-events-none">
@@ -138,12 +150,31 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section className="animate-fade-in" style={{ animationDelay: '200ms' }}>
+          <div className="flex items-center gap-3 mb-5">
+            <div className="w-1.5 h-6 rounded-full bg-gradient-primary" />
+            <h2 className="text-xl font-bold text-foreground">我的作品</h2>
+          </div>
+
+          <div className="space-y-3">
+            {works.map((work) => (
+              <WorkCard key={work.id} work={work} onView={handleViewWork} />
+            ))}
+          </div>
+        </section>
+
         <footer className="text-center pt-8 border-t border-border/30">
           <p className="text-xs text-muted-foreground">
             © 2026 杨zz · 欢迎通过数字分身了解更多
           </p>
         </footer>
       </div>
+
+      <WorkDetailDialog
+        work={selectedWork}
+        open={workDialogOpen}
+        onOpenChange={setWorkDialogOpen}
+      />
     </div>
   );
 }

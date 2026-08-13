@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 const SUGGESTED_QUESTIONS = [
   '你是谁？',
   '杨zz最近在做什么？',
+  '他做过什么项目？',
   '怎么联系杨zz？',
   '他擅长什么？',
 ];
@@ -34,6 +35,10 @@ function getLocalAnswer(question: string): string | null {
   
   if (q.includes('擅长') || q.includes('技能') || q.includes('关注') || q.includes('方向')) {
     return `${USER_INFO.name}长期关注和擅长的领域是${USER_INFO.focus}。`;
+  }
+
+  if (q.includes('项目') || q.includes('作品') || q.includes('做过') || q.includes('开发过') || q.includes('RAG') || q.includes('高考')) {
+    return `${USER_INFO.name}做过两个完整的 AI 项目：一个是 FDI 部门智能 RAG 问答助手（基于 LangChain + FAISS + Qwen-Max，双路召回 + 精排 + 自动化知识生产），另一个是张雪峰·高考志愿智能填报系统（基于 FastAPI + LangGraph + DeepSeek 全栈实现）。两个项目都可以在首页「我的作品」板块查看详情。`;
   }
   
   if (q.includes('联系') || q.includes('微信') || q.includes('怎么找') || q.includes('联系方式')) {
